@@ -22,7 +22,7 @@
                             @forelse($bookings as $b)
                             <tr><td class="px-4 py-3">{{ $b->booking_number }}</td><td class="px-4 py-3"><span class="px-2 py-1 text-xs rounded-full @if($b->status=='pending') bg-yellow-100 text-yellow-800 @elseif($b->status=='picked_up') bg-blue-100 text-blue-800 @elseif($b->status=='cleaning') bg-indigo-100 text-indigo-800 @elseif(in_array($b->status,['completed','delivered'])) bg-green-100 text-green-800 @else bg-red-100 text-red-800 @endif">{{ ucfirst($b->status) }}</span></td>
                             <td class="px-4 py-3">{{ $b->items->pluck('service.name')->implode(', ') }}</td>
-                            <td class="px-4 py-3">${{ number_format($b->total_amount, 2) }}</td>
+                            <td class="px-4 py-3">₱{{ number_format($b->total_amount, 2) }}</td>
                             <td class="px-4 py-3">{{ $b->scheduled_pickup_at->format('M d, g:i A') }}</td>
                             <td class="px-4 py-3"><a href="{{ route('customer.bookings.show', $b) }}" class="text-blue-600 hover:text-blue-900">View</a></td></tr>
                             @empty

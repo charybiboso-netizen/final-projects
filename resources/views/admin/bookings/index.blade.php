@@ -20,7 +20,7 @@
                                 @elseif($b->status == 'cleaning') bg-indigo-100 text-indigo-800
                                 @elseif(in_array($b->status, ['completed','delivered'])) bg-green-100 text-green-800
                                 @else bg-red-100 text-red-800 @endif">{{ ucfirst($b->status) }}</span></td>
-                            <td class="px-4 py-3">${{ number_format($b->total_amount, 2) }}</td><td class="px-4 py-3">{{ $b->created_at->format('M d, Y') }}</td><td class="px-4 py-3"><a href="{{ route('admin.bookings.show', $b) }}" class="text-blue-600 hover:text-blue-900">View</a></td></tr>
+                            <td class="px-4 py-3">₱{{ number_format($b->total_amount, 2) }}</td><td class="px-4 py-3">{{ $b->created_at->format('M d, Y') }}</td><td class="px-4 py-3"><a href="{{ route('admin.bookings.show', $b) }}" class="text-blue-600 hover:text-blue-900">View</a></td></tr>
                             @empty
                             <tr><td colspan="7" class="px-4 py-3 text-gray-500 text-center">No bookings found.</td></tr>
                             @endforelse

@@ -28,7 +28,7 @@
                         <tbody class="divide-y divide-gray-200">
                             @forelse($recentBookings as $b)
                             <tr><td class="px-4 py-2">{{ $b->booking_number }}</td><td class="px-4 py-2"><span class="px-2 py-1 text-xs rounded-full @if(in_array($b->status, ['pending','picked_up','cleaning'])) bg-yellow-100 text-yellow-800 @elseif(in_array($b->status, ['completed','delivered'])) bg-green-100 text-green-800 @else bg-red-100 text-red-800 @endif">{{ ucfirst($b->status) }}</span></td>
-                            <td class="px-4 py-2">${{ number_format($b->total_amount, 2) }}</td><td class="px-4 py-2">{{ $b->scheduled_pickup_at->format('M d, g:i A') }}</td><td class="px-4 py-2"><a href="{{ route('customer.bookings.show', $b) }}" class="text-blue-600 hover:text-blue-900">View</a></td></tr>
+                            <td class="px-4 py-2">₱{{ number_format($b->total_amount, 2) }}</td><td class="px-4 py-2">{{ $b->scheduled_pickup_at->format('M d, g:i A') }}</td><td class="px-4 py-2"><a href="{{ route('customer.bookings.show', $b) }}" class="text-blue-600 hover:text-blue-900">View</a></td></tr>
                             @empty
                             <tr><td colspan="5" class="px-4 py-2 text-gray-500 text-center">No bookings yet. <a href="{{ route('customer.bookings.create') }}" class="text-blue-600 hover:underline">Book now!</a></td></tr>
                             @endforelse

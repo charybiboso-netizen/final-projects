@@ -15,7 +15,7 @@
                         <p class="text-gray-600 text-sm mb-4">{{ $service->description ?? 'No description available.' }}</p>
                         <div class="flex justify-between items-center">
                             <div>
-                                <span class="text-2xl font-bold text-blue-600">${{ number_format($service->price, 2) }}</span>
+                                <span class="text-2xl font-bold text-blue-600">₱{{ number_format($service->price, 2) }}</span>
                                 <span class="text-sm text-gray-500">/{{ str_replace('_', ' ', $service->unit) }}</span>
                             </div>
                             <span class="text-xs text-gray-500">Est. {{ $service->estimated_days }} day(s)</span>

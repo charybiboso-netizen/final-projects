@@ -17,13 +17,13 @@
                                 <input type="checkbox" name="services[{{ $loop->index }}][id]" value="{{ $service->id }}" class="mt-1 rounded border-gray-300 text-blue-600 shadow-sm service-checkbox" data-price="{{ $service->price }}">
                                 <div class="ml-3">
                                     <span class="font-medium">{{ $service->name }}</span>
-                                    <span class="text-sm text-gray-500 block">${{ number_format($service->price, 2) }}/{{ str_replace('_', ' ', $service->unit) }}</span>
+                                    <span class="text-sm text-gray-500 block">₱{{ number_format($service->price, 2) }}/{{ str_replace('_', ' ', $service->unit) }}</span>
                                     <span class="text-xs text-gray-400">{{ $service->description ?? '' }}</span>
                                 </div>
                             </label>
                             <div class="mt-2 ml-7">
                                 <label class="text-sm text-gray-600">Quantity:</label>
-                                <input type="number" name="services[{{ $loop->index }}][quantity]" value="1" min="1" class="w-20 border-gray-300 rounded-md shadow-sm text-sm">
+                                <input type="number" name="services[{{ $loop->index }}][quantity]" value="1" min="1" class="w-20 border-gray-300 rounded-md shadow-sm text-sm" disabled>
                             </div>
                         </div>
                         @endforeach
@@ -54,4 +54,13 @@
             </div>
         </div>
     </div>
+
+    <script>
+        document.querySelectorAll('.service-checkbox').forEach(cb => {
+            cb.addEventListener('change', function() {
+                const qty = this.closest('.border.rounded-lg.p-4').querySelector('input[type="number"]');
+                qty.disabled = !this.checked;
+            });
+        });
+    </script>
 </x-app-layout>

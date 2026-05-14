@@ -54,10 +54,10 @@
                         <thead><tr><th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Service</th><th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Qty</th><th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Price</th><th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Subtotal</th></tr></thead>
                         <tbody class="divide-y divide-gray-200">
                             @foreach($booking->items as $item)
-                            <tr><td class="px-4 py-2">{{ $item->service->name }}</td><td class="px-4 py-2">{{ $item->quantity }}</td><td class="px-4 py-2">${{ number_format($item->price, 2) }}</td><td class="px-4 py-2">${{ number_format($item->subtotal, 2) }}</td></tr>
+                            <tr><td class="px-4 py-2">{{ $item->service->name }}</td><td class="px-4 py-2">{{ $item->quantity }}</td><td class="px-4 py-2">₱{{ number_format($item->price, 2) }}</td><td class="px-4 py-2">₱{{ number_format($item->subtotal, 2) }}</td></tr>
                             @endforeach
                         </tbody>
-                        <tfoot><tr class="font-bold"><td colspan="3" class="px-4 py-2 text-right">Total:</td><td class="px-4 py-2">${{ number_format($booking->total_amount, 2) }}</td></tr></tfoot>
+                        <tfoot><tr class="font-bold"><td colspan="3" class="px-4 py-2 text-right">Total:</td><td class="px-4 py-2">₱{{ number_format($booking->total_amount, 2) }}</td></tr></tfoot>
                     </table>
                     <p class="mt-2"><strong>Payment:</strong> <span class="px-2 py-1 text-xs rounded-full @if($booking->payment_status=='paid') bg-green-100 text-green-800 @else bg-yellow-100 text-yellow-800 @endif">{{ ucfirst($booking->payment_status) }}</span></p>
                 </div>

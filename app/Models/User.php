@@ -21,6 +21,7 @@ class User extends Authenticatable
         'photo',
         'status',
         'address',
+        'staff_approved_at',
     ];
 
     protected $hidden = [
