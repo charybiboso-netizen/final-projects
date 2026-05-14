@@ -46,9 +46,6 @@
                     @endif
 
                     @if($role === 'customer')
-                    <x-nav-link :href="route('customer.services.index')" :active="request()->routeIs('customer.services.*')">
-                        {{ __('Services') }}
-                    </x-nav-link>
                     <x-nav-link :href="route('customer.bookings.index')" :active="request()->routeIs('customer.bookings.*')">
                         {{ __('My Bookings') }}
                     </x-nav-link>
@@ -123,7 +120,6 @@
             @endif
 
             @if($role === 'customer')
-            <x-responsive-nav-link :href="route('customer.services.index')" :active="request()->routeIs('customer.services.*')">{{ __('Services') }}</x-responsive-nav-link>
             <x-responsive-nav-link :href="route('customer.bookings.index')" :active="request()->routeIs('customer.bookings.*')">{{ __('My Bookings') }}</x-responsive-nav-link>
             <x-responsive-nav-link :href="route('customer.bookings.create')" :active="request()->routeIs('customer.bookings.create')">{{ __('Book Now') }}</x-responsive-nav-link>
             @endif
